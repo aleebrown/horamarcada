@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Hora Marcada — Agende seu Horário</title>
+<meta name="theme-color" content="#0f1923">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hora Marcada">
+<meta name="description" content="Agende seu horário online de forma rápida e fácil.">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f1923;--bg2:#141f2e;--bg3:#192435;
+  --card:#182234;--card2:#1e2d42;--card3:#243450;
+  --border:#243450;--border2:#2e4060;
+  --teal:#2dd4bf;--teal-d:#0f9689;--teal-l:#99f6e4;
+  --rose:#fb7185;--rose-d:#e11d48;
+  --gold:#fbbf24;
+  --text:#e2f0ff;--text2:#8aabcc;--text3:#4a6585;
+  --green:#34d399;--red:#f87171;--yellow:#fbbf24;
+  --r:13px;--rs:9px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:14px;}
+
+/* ── HEADER ── */
+.pub-header{
+  background:var(--bg2);border-bottom:1px solid var(--border);
+  padding:0 20px;height:54px;display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:80;
+}
+.pub-brand{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:300;color:var(--teal);letter-spacing:2px;display:flex;align-items:center;gap:7px;}
+.pub-brand small{font-family:'DM Sans',sans-serif;font-size:9px;color:var(--text3);letter-spacing:1px;display:block;}
+.back-btn{background:none;border:1px solid var(--border);border-radius:7px;color:var(--text3);padding:6px 12px;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:600;cursor:pointer;transition:all .2s;text-decoration:none;display:flex;align-items:center;gap:4px;}
+.back-btn:hover{border-color:var(--teal);color:var(--teal);}
+
+/* ── MAIN ── */
+.pub-main{max-width:640px;margin:0 auto;padding:20px 16px 80px;}
+
+/* ── HERO ── */
+.hero{text-align:center;padding:28px 0 22px;}
+.hero-icon{font-size:52px;display:block;margin-bottom:10px;}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:300;color:var(--teal);letter-spacing:3px;margin-bottom:5px;}
+.hero-salon{font-size:14px;font-weight:600;color:var(--text2);margin-bottom:4px;}
+.hero-sub{font-size:12px;color:var(--text3);}
+
+/* ── STEP INDICATOR ── */
+.steps{display:flex;align-items:center;justify-content:center;gap:4px;margin-bottom:24px;}
+.step{display:flex;align-items:center;gap:4px;}
+.step-dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;border:2px solid var(--border2);color:var(--text3);transition:all .3s;}
+.step-dot.active{background:var(--teal);border-color:var(--teal);color:var(--bg);}
+.step-dot.done{background:var(--green);border-color:var(--green);color:var(--bg);}
+.step-line{width:24px;height:2px;background:var(--border2);border-radius:2px;transition:background .3s;}
+.step-line.done{background:var(--green);}
+.step-label{font-size:9px;color:var(--text3);text-align:center;margin-top:4px;display:block;}
+
+/* ── PANELS ── */
+.panel{display:none;animation:panelIn .3s ease;}
+.panel.active{display:block;}
+@keyframes panelIn{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}
+
+.panel-title{font-family:'Cormorant Garamond',serif;font-size:19px;color:var(--text);margin-bottom:14px;display:flex;align-items:center;gap:7px;}
+.back-step{background:none;border:none;color:var(--text3);font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif;display:flex;align-items:center;gap:4px;margin-bottom:14px;transition:color .2s;}
+.back-step:hover{color:var(--text2);}
+
+/* ── SERVICE CARD ── */
+.svc-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;margin-bottom:9px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;transition:all .25s;}
+.svc-card:hover,.svc-card.sel{border-color:var(--teal);background:rgba(45,212,191,.06);}
+.svc-card.sel{box-shadow:0 0 0 1px var(--teal);}
+.svc-info h4{font-size:14px;font-weight:700;color:var(--text);margin-bottom:2px;}
+.svc-info p{font-size:11px;color:var(--text3);}
+.svc-price{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--teal);font-weight:600;white-space:nowrap;}
+.svc-dur{font-size:10px;color:var(--text3);text-align:right;margin-top:2px;}
+
+/* ── PROFESSIONAL CARD ── */
+.prof-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:14px;margin-bottom:9px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:all .25s;}
+.prof-card:hover,.prof-card.sel{border-color:var(--teal);background:rgba(45,212,191,.06);}
+.prof-card.sel{box-shadow:0 0 0 1px var(--teal);}
+.prof-av{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:var(--bg);flex-shrink:0;}
+.prof-av.c0{background:linear-gradient(135deg,var(--teal),var(--teal-d));}
+.prof-av.c1{background:linear-gradient(135deg,var(--rose),var(--rose-d));}
+.prof-av.c2{background:linear-gradient(135deg,#60a5fa,#2563eb);}
+.prof-av.c3{background:linear-gradient(135deg,var(--gold),#d97706);}
+.prof-name{font-size:14px;font-weight:700;color:var(--text);margin-bottom:2px;}
+.prof-role{font-size:11px;color:var(--text3);}
+
+/* ── CALENDAR ── */
+.cal-wrap{background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:14px;}
+.cal-nav-row{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--border);}
+.cal-month{font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--text);}
+.cal-nav-btn{background:none;border:1px solid var(--border2);border-radius:6px;color:var(--text2);padding:5px 10px;cursor:pointer;font-size:14px;transition:all .2s;}
+.cal-nav-btn:hover{border-color:var(--teal);color:var(--teal);}
+.cal-days{display:grid;grid-template-columns:repeat(7,1fr);background:var(--card2);}
+.cal-day-name{padding:8px 4px;text-align:center;font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);padding:8px;}
+.cal-cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;transition:all .2s;color:var(--text2);position:relative;}
+.cal-cell:hover:not(.disabled):not(.other){background:rgba(45,212,191,.1);color:var(--teal);}
+.cal-cell.other{color:var(--border2);cursor:default;}
+.cal-cell.disabled{color:var(--border2);cursor:not-allowed;opacity:.4;}
+.cal-cell.today{color:var(--teal);font-weight:700;}
+.cal-cell.sel{background:var(--teal);color:var(--bg);font-weight:700;}
+.cal-cell.has-appts::after{content:'';position:absolute;bottom:3px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:var(--teal);opacity:.6;}
+.cal-cell.sel.has-appts::after{background:var(--bg);}
+
+/* ── TIME SLOTS ── */
+.slots-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:7px;margin-top:4px;}
+.slot-btn{background:var(--card);border:1px solid var(--border2);border-radius:var(--rs);padding:10px 6px;text-align:center;cursor:pointer;font-size:12px;font-weight:700;transition:all .2s;font-family:'DM Sans',sans-serif;color:var(--text);}
+.slot-btn:hover:not(.blocked){background:rgba(45,212,191,.1);border-color:var(--teal);color:var(--teal);}
+.slot-btn.sel{background:var(--teal);color:var(--bg);border-color:var(--teal);}
+.slot-btn.blocked{background:var(--card2);color:var(--text3);cursor:not-allowed;opacity:.5;text-decoration:line-through;}
+.no-slots{text-align:center;padding:24px;color:var(--text3);font-size:13px;}
+
+/* ── CONFIRM BOX ── */
+.confirm-box{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:18px;margin-bottom:14px;}
+.confirm-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(36,52,80,.4);font-size:13px;}
+.confirm-row:last-child{border-bottom:none;padding-top:12px;margin-top:4px;}
+.confirm-row .k{color:var(--text3);}
+.confirm-row .v{font-weight:700;color:var(--text);}
+.confirm-row.total .v{color:var(--teal);font-family:'Cormorant Garamond',serif;font-size:20px;}
+
+/* ── FORM ── */
+.fi{margin-bottom:11px;}
+.fi label{display:block;color:var(--text2);font-size:10px;font-weight:600;margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px;}
+.fi input{width:100%;background:var(--card2);border:1px solid var(--border2);border-radius:9px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;padding:12px 13px;outline:none;transition:border-color .2s;}
+.fi input:focus{border-color:var(--teal);}
+.fi input::placeholder{color:var(--text3);}
+
+/* ── BUTTONS ── */
+.btn-main{width:100%;background:linear-gradient(135deg,var(--teal),var(--teal-d));border:none;border-radius:11px;color:var(--bg);font-family:'DM Sans',sans-serif;font-weight:700;font-size:15px;padding:14px;cursor:pointer;transition:opacity .2s;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px;}
+.btn-main:hover{opacity:.9;}
+.btn-main:disabled{opacity:.5;cursor:not-allowed;}
+
+/* ── SUCCESS ── */
+.success-box{text-align:center;padding:40px 20px;}
+.success-icon{font-size:64px;display:block;margin-bottom:16px;animation:pop .5s cubic-bezier(.175,.885,.32,1.275);}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.success-title{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--teal);margin-bottom:8px;}
+.success-sub{color:var(--text2);font-size:13px;line-height:1.6;margin-bottom:24px;}
+.summary-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-bottom:14px;text-align:left;}
+.summary-card .row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(36,52,80,.4);font-size:12px;}
+.summary-card .row:last-child{border-bottom:none;}
+.summary-card .row .k{color:var(--text3);}
+.summary-card .row .v{font-weight:600;}
+
+/* ── ALERT ── */
+.al{border-radius:8px;padding:9px 12px;margin-bottom:10px;display:flex;align-items:flex-start;gap:8px;font-size:12px;}
+.al-t{background:rgba(45,212,191,.07);border:1px solid rgba(45,212,191,.2);color:var(--teal);}
+.al-y{background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.2);color:var(--yellow);}
+
+/* ── FOOTER ── */
+.pub-footer{text-align:center;padding:20px;color:var(--text3);font-size:11px;border-top:1px solid var(--border);margin-top:32px;}
+.pub-footer a{color:var(--teal);text-decoration:none;}
+
+/* ── SUPPORT FIXED ── */
+.sup-fixed{position:fixed;bottom:16px;right:16px;z-index:70;display:flex;flex-direction:column;align-items:flex-end;gap:6px;}
+.sup-menu{display:none;flex-direction:column;gap:5px;align-items:flex-end;}
+.sup-menu.open{display:flex;}
+.sup-item{display:flex;align-items:center;gap:7px;background:var(--card2);border:1px solid var(--border2);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:12px;font-weight:600;color:var(--text);text-decoration:none;box-shadow:0 3px 12px rgba(0,0,0,.4);transition:all .2s;white-space:nowrap;}
+.sup-item:hover{border-color:var(--teal);color:var(--teal);}
+.sup-fab{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--teal-d));border:none;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(45,212,191,.35);transition:transform .2s;}
+.sup-fab:hover{transform:scale(1.08);}
+
+/* ── TOAST ── */
+.toastc{position:fixed;bottom:72px;left:50%;transform:translateX(-50%);z-index:9999;display:flex;flex-direction:column;gap:5px;align-items:center;pointer-events:none;}
+.toast{background:var(--card2);border:1px solid var(--border2);border-radius:8px;padding:9px 14px;font-size:12px;color:var(--text);display:flex;align-items:center;gap:8px;box-shadow:0 6px 22px rgba(0,0,0,.5);animation:tIn .22s ease;pointer-events:auto;}
+.toast.warn{border-left:3px solid var(--yellow);}
+.toast.error{border-left:3px solid var(--red);}
+.toast.success{border-left:3px solid var(--green);}
+@keyframes tIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px;}
+</style>
+</head>
+<body>
+
+<div class="pub-header">
+  <div class="pub-brand">🕐 HORA MARCADA<small>powered by studio 058</small></div>
+  <a class="back-btn" href="index.html">🔐 Área Restrita</a>
+</div>
+
+<div class="pub-main">
+
+  <!-- HERO -->
+  <div class="hero">
+    <span class="hero-icon">🕐</span>
+    <h1>HORA MARCADA</h1>
+    <div class="hero-salon" id="heroSalon">Studio 058 — Daniela Monteiro</div>
+    <div class="hero-sub">Agende seu horário online em poucos passos</div>
+  </div>
+
+  <!-- STEPS -->
+  <div class="steps" id="stepsBar"></div>
+
+  <!-- PANEL 0: SERVIÇO -->
+  <div class="panel active" id="p0">
+    <div class="panel-title">✨ Escolha o Serviço</div>
+    <div id="svcList"></div>
+  </div>
+
+  <!-- PANEL 1: PROFISSIONAL -->
+  <div class="panel" id="p1">
+    <button class="back-step" onclick="goStep(0)">← Voltar</button>
+    <div class="panel-title">👤 Escolha a Profissional</div>
+    <div id="profList"></div>
+  </div>
+
+  <!-- PANEL 2: DATA -->
+  <div class="panel" id="p2">
+    <button class="back-step" onclick="goStep(1)">← Voltar</button>
+    <div class="panel-title">📅 Escolha a Data</div>
+    <div class="cal-wrap">
+      <div class="cal-nav-row">
+        <button class="cal-nav-btn" onclick="calNav(-1)">‹</button>
+        <div class="cal-month" id="calMonth"></div>
+        <button class="cal-nav-btn" onclick="calNav(1)">›</button>
+      </div>
+      <div class="cal-days" id="calDays"></div>
+      <div class="cal-grid" id="calGrid"></div>
+    </div>
+  </div>
+
+  <!-- PANEL 3: HORÁRIO -->
+  <div class="panel" id="p3">
+    <button class="back-step" onclick="goStep(2)">← Voltar</button>
+    <div class="panel-title">⏰ Escolha o Horário</div>
+    <div class="al al-t" style="margin-bottom:12px">
+      <div>📅 <b id="dateLabel"></b></div>
+    </div>
+    <div id="slotsList"></div>
+  </div>
+
+  <!-- PANEL 4: DADOS + CONFIRMAR -->
+  <div class="panel" id="p4">
+    <button class="back-step" onclick="goStep(3)">← Voltar</button>
+    <div class="panel-title">📋 Confirmar Agendamento</div>
+    <div class="confirm-box" id="confirmBox"></div>
+    <div class="fi"><label>Seu Nome *</label><input type="text" id="pubName" placeholder="Como você se chama?"></div>
+    <div class="fi"><label>WhatsApp / Telefone</label><input type="tel" id="pubPhone" placeholder="(11) 9 0000-0000"></div>
+    <div class="fi"><label>Observações</label><input type="text" id="pubObs" placeholder="Alguma observação? (opcional)"></div>
+    <div class="al al-y"><div>⚠️ Seu agendamento ficará como <b>Pendente</b> até ser confirmado pelo salão.</div></div>
+    <button class="btn-main" onclick="confirmBooking()">✅ Confirmar Agendamento</button>
+  </div>
+
+  <!-- PANEL 5: SUCESSO -->
+  <div class="panel" id="p5">
+    <div class="success-box">
+      <span class="success-icon">🎉</span>
+      <div class="success-title">Agendamento Realizado!</div>
+      <div class="success-sub" id="successMsg"></div>
+      <div class="summary-card" id="successSummary"></div>
+      <div class="al al-t" style="text-align:left">
+        <div>📱 O salão entrará em contato para confirmar seu agendamento.</div>
+      </div>
+      <button class="btn-main" style="margin-top:16px" onclick="resetBooking()">✨ Fazer outro agendamento</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="pub-footer">
+  Powered by <a href="#">Hora Marcada</a> · Sistema de Agendamento Online
+</div>
+
+<!-- SUPPORT FAB -->
+<div class="sup-fixed">
+  <div class="sup-menu" id="supMenu">
+    <a class="sup-item" id="supEmail" href="mailto:suporte@horamarcada.com.br">📧 Falar com Suporte</a>
+    <a class="sup-item" id="supWpp" href="https://wa.me/5511000000000" target="_blank">💬 WhatsApp</a>
+  </div>
+  <button class="sup-fab" onclick="toggleSup()">❓</button>
+</div>
+
+<div class="toastc" id="toastc"></div>
+
+<script>
+// ════════════════════════════════════════
+//  DATA (shared with main app)
+// ════════════════════════════════════════
+const KEY = 'hm_v2';
+function getD(){ try{ const s=localStorage.getItem(KEY); return s?JSON.parse(s):null; }catch(e){ return null; } }
+function saveD(d){ localStorage.setItem(KEY,JSON.stringify(d)); }
+
+function defData(){
+  return{
+    admin:{password:'admin123'},
+    config:{salon:'Studio 058',owner:'Daniela Monteiro',startH:8,endH:19,alertPct:30,supportEmail:'suporte@horamarcada.com.br',supportWpp:'5511000000000'},
+    employees:[
+      {id:1,name:'Daniela Monteiro',role:'Cabeleireira · Lash',user:'daniela',password:'daniela123',color:0},
+      {id:2,name:'Nata',role:'Nail Designer',user:'nata',password:'func123',color:1},
+    ],
+    notifications:[],clients:[],
+    services:[
+      {id:1,name:'Hidratação Capilar',cat:'Cabelo',dur:60,price:80,visible:true,products:[],desc:''},
+      {id:2,name:'Selagem / Queratina',cat:'Cabelo',dur:120,price:200,visible:true,products:[],desc:''},
+      {id:3,name:'Volume Russo',cat:'Lash Design',dur:180,price:180,visible:true,products:[],desc:''},
+      {id:4,name:'Manicure com Gel',cat:'Unhas',dur:90,price:90,visible:true,products:[],desc:''},
+      {id:5,name:'Tranças Box Braid',cat:'Tranças',dur:240,price:350,visible:true,products:[],desc:''},
+    ],
+    appointments:[],products:[],
+    nC:1,nS:6,nA:1,nP:1,nE:3,
+  };
+}
+
+let D = getD() || defData();
+
+// ════════════════════════════════════════
+//  HELPERS
+// ════════════════════════════════════════
+const fmt = n => 'R$ '+parseFloat(n||0).toFixed(2).replace('.',',');
+const fmtD = d => { if(!d) return '—'; const[y,m,dd]=d.split('-'); return `${dd}/${m}/${y}`; };
+const tod = () => new Date().toISOString().slice(0,10);
+const DAYS = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const MONTHS = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const dstr = d => d.toISOString().slice(0,10);
+const mmid = t => { const[h,m]=t.split(':').map(Number); return h*60+m; };
+const addM = (t,m) => { const tot=mmid(t)+m; return `${String(Math.floor(tot/60)).padStart(2,'0')}:${String(tot%60).padStart(2,'0')}`; };
+
+function slots(startH, endH){
+  const s=[];
+  for(let h=startH;h<endH;h++){
+    s.push(`${String(h).padStart(2,'0')}:00`);
+    s.push(`${String(h).padStart(2,'0')}:30`);
+  }
+  return s;
+}
+
+function isBlocked(date, time, empId, excludeId){
+  return D.appointments.some(a =>
+    a.id !== excludeId &&
+    a.date === date &&
+    a.empId === empId &&
+    a.status !== 'cancelado' &&
+    mmid(time) >= mmid(a.timeStart) &&
+    mmid(time) < mmid(a.timeEnd)
+  );
+}
+
+// ════════════════════════════════════════
+//  BOOKING STATE
+// ════════════════════════════════════════
+let sel = { svc:null, emp:null, date:null, time:null };
+let curStep = 0;
+let calDate = new Date();
+
+// ════════════════════════════════════════
+//  INIT
+// ════════════════════════════════════════
+function init(){
+  // Load fresh data
+  D = getD() || defData();
+
+  // Update hero
+  document.getElementById('heroSalon').textContent =
+    `${D.config.salon} — ${D.config.owner}`;
+
+  // Update support links
+  const se = document.getElementById('supEmail');
+  const sw = document.getElementById('supWpp');
+  if(se) se.href = `mailto:${D.config.supportEmail||'suporte@horamarcada.com.br'}`;
+  if(sw) sw.href = `https://wa.me/${D.config.supportWpp||'5511000000000'}`;
+
+  renderSteps();
+  renderServices();
+}
+
+// ════════════════════════════════════════
+//  STEPS
+// ════════════════════════════════════════
+const STEP_LABELS = ['Serviço','Profissional','Data','Horário','Confirmação'];
+
+function renderSteps(){
+  document.getElementById('stepsBar').innerHTML = STEP_LABELS.map((lb,i) => {
+    const cls = i < curStep ? 'done' : i === curStep ? 'active' : '';
+    const lineCls = i < curStep ? 'done' : '';
+    return `
+      <div class="step">
+        <div style="display:flex;flex-direction:column;align-items:center">
+          <div class="step-dot ${cls}">${i < curStep ? '✓' : i+1}</div>
+          <span class="step-label">${lb}</span>
+        </div>
+        ${i < STEP_LABELS.length-1 ? `<div class="step-line ${lineCls}" style="margin-bottom:14px"></div>` : ''}
+      </div>`;
+  }).join('');
+}
+
+function goStep(n){
+  document.querySelectorAll('.panel').forEach((p,i) => p.classList.toggle('active', i===n));
+  curStep = n;
+  renderSteps();
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(n===2) renderCalendar();
+  if(n===3) renderSlots();
+  if(n===4) renderConfirm();
+}
+
+// ════════════════════════════════════════
+//  PANEL 0 — SERVIÇOS
+// ════════════════════════════════════════
+function renderServices(){
+  const visible = D.services.filter(s => s.visible);
+  const el = document.getElementById('svcList');
+  if(visible.length === 0){
+    el.innerHTML = '<div style="text-align:center;padding:32px;color:var(--text3)">Nenhum serviço disponível no momento.</div>';
+    return;
+  }
+  el.innerHTML = visible.map(s => `
+    <div class="svc-card ${sel.svc===s.id?'sel':''}" onclick="selectSvc(${s.id})">
+      <div class="svc-info">
+        <h4>${s.name}</h4>
+        <p>${s.cat}${s.desc?' · '+s.desc:''}</p>
+      </div>
+      <div style="text-align:right;flex-shrink:0;margin-left:12px">
+        <div class="svc-price">${fmt(s.price)}</div>
+        <div class="svc-dur">⏱ ${s.dur}min</div>
+      </div>
+    </div>`).join('');
+}
+
+function selectSvc(id){
+  sel.svc = id;
+  sel.emp = null; sel.date = null; sel.time = null;
+  renderServices();
+  setTimeout(() => goStep(1), 180);
+  renderProfessionals();
+}
+
+// ════════════════════════════════════════
+//  PANEL 1 — PROFISSIONAIS
+// ════════════════════════════════════════
+function renderProfessionals(){
+  document.getElementById('profList').innerHTML = D.employees.map(e => `
+    <div class="prof-card ${sel.emp===e.id?'sel':''}" onclick="selectEmp(${e.id})">
+      <div class="prof-av c${e.color||0}">${e.name[0]}</div>
+      <div>
+        <div class="prof-name">${e.name}</div>
+        <div class="prof-role">${e.role}</div>
+      </div>
+      ${sel.emp===e.id ? '<div style="margin-left:auto;color:var(--teal);font-size:18px">✓</div>' : ''}
+    </div>`).join('');
+}
+
+function selectEmp(id){
+  sel.emp = id;
+  sel.date = null; sel.time = null;
+  renderProfessionals();
+  setTimeout(() => goStep(2), 180);
+}
+
+// ════════════════════════════════════════
+//  PANEL 2 — DATA
+// ════════════════════════════════════════
+function renderCalendar(){
+  const y = calDate.getFullYear(), m = calDate.getMonth();
+  document.getElementById('calMonth').textContent = `${MONTHS[m]} ${y}`;
+
+  // Day names
+  document.getElementById('calDays').innerHTML =
+    DAYS.map(d => `<div class="cal-day-name">${d}</div>`).join('');
+
+  const firstDay = new Date(y,m,1).getDay();
+  const dim = new Date(y,m+1,0).getDate();
+  const prev = new Date(y,m,0).getDate();
+  const t = tod();
+
+  let cells = '';
+  // Prev month
+  for(let i=firstDay-1;i>=0;i--)
+    cells += `<div class="cal-cell other">${prev-i}</div>`;
+
+  // Current month
+  for(let d=1;d<=dim;d++){
+    const ds = `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const isPast = ds < t;
+    const isSel = sel.date === ds;
+    const isTod = ds === t;
+    const hasAppt = D.appointments.filter(a => a.date===ds && a.empId===sel.emp && a.status!=='cancelado').length > 0;
+
+    let cls = '';
+    if(isPast) cls = 'disabled';
+    else if(isSel) cls = 'sel';
+    else if(isTod) cls = 'today';
+
+    if(hasAppt && !isPast) cls += ' has-appts';
+
+    cells += `<div class="cal-cell ${cls}" onclick="${isPast?'':'selectDate(\''+ds+'\')'}">${d}</div>`;
+  }
+
+  // Next month
+  const total = firstDay + dim;
+  const nx = Math.ceil(total/7)*7 - total;
+  for(let i=1;i<=nx;i++)
+    cells += `<div class="cal-cell other">${i}</div>`;
+
+  document.getElementById('calGrid').innerHTML = cells;
+}
+
+function calNav(d){
+  calDate.setMonth(calDate.getMonth()+d);
+  calDate = new Date(calDate);
+  renderCalendar();
+}
+
+function selectDate(ds){
+  sel.date = ds;
+  sel.time = null;
+  renderCalendar();
+  setTimeout(() => goStep(3), 180);
+}
+
+// ════════════════════════════════════════
+//  PANEL 3 — HORÁRIOS
+// ════════════════════════════════════════
+function renderSlots(){
+  const el = document.getElementById('slotsList');
+  const dl = document.getElementById('dateLabel');
+
+  if(!sel.date){ el.innerHTML=''; return; }
+
+  const d = new Date(sel.date+'T12:00');
+  dl.textContent = `${DAYS[d.getDay()]}, ${fmtD(sel.date)}`;
+
+  const allSlots = slots(D.config.startH||8, D.config.endH||19);
+  const svc = D.services.find(s => s.id === sel.svc);
+  const dur = svc?.dur || 60;
+
+  const items = allSlots.map(t => {
+    const blocked = isBlocked(sel.date, t, sel.emp);
+    // Also check if there's enough time for the service
+    const endTime = addM(t, dur);
+    const endH = parseInt(endTime.split(':')[0]);
+    const endM = parseInt(endTime.split(':')[1]);
+    const overTime = endH > (D.config.endH||19) || (endH===(D.config.endH||19) && endM>0);
+    const isUnavail = blocked || overTime;
+    return { t, blocked:isUnavail };
+  });
+
+  const available = items.filter(i => !i.blocked);
+
+  if(available.length === 0){
+    el.innerHTML = `<div class="no-slots">😔 Nenhum horário disponível nesta data.<br><span style="font-size:11px;color:var(--text3)">Tente outra data ou profissional.</span></div>`;
+    return;
+  }
+
+  el.innerHTML = `<div class="slots-grid">
+    ${items.map(i => `
+      <div class="slot-btn ${i.blocked?'blocked':''} ${sel.time===i.t?'sel':''}"
+        onclick="${i.blocked?'':'selectTime(\''+i.t+'\')'}">${i.t}</div>`).join('')}
+  </div>`;
+}
+
+function selectTime(t){
+  sel.time = t;
+  renderSlots();
+  setTimeout(() => goStep(4), 180);
+}
+
+// ════════════════════════════════════════
+//  PANEL 4 — CONFIRMAR
+// ════════════════════════════════════════
+function renderConfirm(){
+  const svc = D.services.find(s => s.id === sel.svc);
+  const emp = D.employees.find(e => e.id === sel.emp);
+  const d = new Date(sel.date+'T12:00');
+
+  document.getElementById('confirmBox').innerHTML = `
+    <div class="confirm-row"><span class="k">✨ Serviço</span><span class="v">${svc?.name||'—'}</span></div>
+    <div class="confirm-row"><span class="k">👤 Profissional</span><span class="v">${emp?.name||'—'}</span></div>
+    <div class="confirm-row"><span class="k">📅 Data</span><span class="v">${DAYS[d.getDay()]}, ${fmtD(sel.date)}</span></div>
+    <div class="confirm-row"><span class="k">⏰ Horário</span><span class="v">${sel.time}</span></div>
+    <div class="confirm-row"><span class="k">⏱ Duração</span><span class="v">${svc?.dur||60} minutos</span></div>
+    <div class="confirm-row total"><span class="k">💰 Valor</span><span class="v">${fmt(svc?.price||0)}</span></div>`;
+}
+
+function confirmBooking(){
+  const name = document.getElementById('pubName').value.trim();
+  if(!name){ toast('❗','Por favor, informe seu nome!','warn'); return;}
+
+  const phone = document.getElementById('pubPhone').value.trim();
+  const obs = document.getElementById('pubObs').value.trim();
+  const svc = D.services.find(s => s.id === sel.svc);
+
+  // Find or create client
+  let client = D.clients.find(c =>
+    c.name.toLowerCase() === name.toLowerCase() &&
+    (!phone || c.phone === phone)
+  );
+  if(!client){
+    client = { id: D.nC++, name, phone, email:'', bday:'', obs:'' };
+    D.clients.push(client);
+  }
+
+  // Create appointment
+  const endTime = addM(sel.time, svc?.dur||60);
+  const appt = {
+    id: D.nA++,
+    clientId: client.id,
+    empId: sel.emp,
+    svcId: sel.svc,
+    date: sel.date,
+    timeStart: sel.time,
+    timeEnd: endTime,
+    status: 'pendente',
+    price: svc?.price||0,
+    obs: obs,
+    recur: '',
+    origin: 'online',
+  };
+  D.appointments.push(appt);
+
+  // Notification
+  D.notifications.unshift({
+    id: Date.now(),
+    icon: '📲',
+    msg: `Novo agendamento online: <b>${name}</b> — ${svc?.name} em <b>${fmtD(sel.date)} às ${sel.time}</b>`,
+    type: 'info',
+    time: new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),
+    read: false,
+  });
+
+  saveD(D);
+
+  // Show success
+  const emp = D.employees.find(e => e.id === sel.emp);
+  const d = new Date(sel.date+'T12:00');
+  document.getElementById('successMsg').innerHTML =
+    `<b>${name}</b>, seu horário está reservado! O salão confirmará em breve.`;
+
+  document.getElementById('successSummary').innerHTML = `
+    <div class="row"><span class="k">✨ Serviço</span><span class="v">${svc?.name}</span></div>
+    <div class="row"><span class="k">👤 Profissional</span><span class="v">${emp?.name}</span></div>
+    <div class="row"><span class="k">📅 Data</span><span class="v">${DAYS[d.getDay()]}, ${fmtD(sel.date)}</span></div>
+    <div class="row"><span class="k">⏰ Horário</span><span class="v">${sel.time} – ${endTime}</span></div>
+    <div class="row"><span class="k">💰 Valor</span><span class="v">${fmt(svc?.price||0)}</span></div>
+    <div class="row"><span class="k">📌 Status</span><span class="v" style="color:var(--yellow)">🟡 Aguardando confirmação</span></div>`;
+
+  goStep(5);
+}
+
+function resetBooking(){
+  sel = { svc:null, emp:null, date:null, time:null };
+  document.getElementById('pubName').value = '';
+  document.getElementById('pubPhone').value = '';
+  document.getElementById('pubObs').value = '';
+  D = getD() || defData();
+  renderServices();
+  goStep(0);
+}
+
+// ════════════════════════════════════════
+//  SUPPORT FAB
+// ════════════════════════════════════════
+function toggleSup(){
+  document.getElementById('supMenu').classList.toggle('open');
+}
+document.addEventListener('click', e => {
+  const f = document.getElementById('supMenu');
+  if(f && !e.target.closest('.sup-fixed')) f.classList.remove('open');
+});
+
+// ════════════════════════════════════════
+//  TOAST
+// ════════════════════════════════════════
+function toast(icon, msg, type='info'){
+  const c = document.getElementById('toastc');
+  const t = document.createElement('div');
+  t.className = `toast ${type}`;
+  t.innerHTML = `<span>${icon}</span><span>${msg}</span>`;
+  c.appendChild(t);
+  setTimeout(() => { t.style.opacity='0'; t.style.transition='opacity .2s'; setTimeout(()=>t.remove(),200); }, 3500);
+}
+
+// ════════════════════════════════════════
+//  PWA SERVICE WORKER
+// ════════════════════════════════════════
+if('serviceWorker' in navigator){
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+
+// ════════════════════════════════════════
+//  INIT
+// ════════════════════════════════════════
+init();
+</script>
+</body>
+</html>

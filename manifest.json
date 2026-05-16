@@ -1,0 +1,45 @@
+{
+  "name": "Hora Marcada",
+  "short_name": "Hora Marcada",
+  "description": "Sistema completo de agendamento e gestão para salões de beleza. Powered by Studio 058.",
+  "start_url": "./app.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0d1117",
+  "theme_color": "#1de9b6",
+  "lang": "pt-BR",
+  "categories": ["business", "productivity"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Gestão do Salão",
+      "short_name": "Gestão",
+      "description": "Abrir painel de gestão",
+      "url": "./app.html",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Agendar Horário",
+      "short_name": "Agendar",
+      "description": "Página pública de agendamento",
+      "url": "./booking.html",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Instalar App",
+      "short_name": "Instalar",
+      "description": "Guia de instalação",
+      "url": "./install.html",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+    }
+  ],
+  "screenshots": [
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "form_factor": "narrow" }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false
+}

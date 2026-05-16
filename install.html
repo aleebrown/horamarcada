@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Como Instalar — Hora Marcada</title>
+<meta name="theme-color" content="#0f1923">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f1923;--bg2:#141f2e;--bg3:#192435;
+  --card:#182234;--card2:#1e2d42;
+  --border:#243450;--border2:#2e4060;
+  --teal:#2dd4bf;--teal-d:#0f9689;--teal-l:#99f6e4;
+  --rose:#fb7185;--gold:#fbbf24;
+  --text:#e2f0ff;--text2:#8aabcc;--text3:#4a6585;
+  --green:#34d399;--red:#f87171;--yellow:#fbbf24;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:14px;}
+
+/* ── HERO ── */
+.hero{
+  background:radial-gradient(ellipse at 50% 0%,rgba(45,212,191,.18) 0%,transparent 60%),
+             radial-gradient(ellipse at 80% 100%,rgba(251,113,133,.08) 0%,transparent 50%),
+             var(--bg);
+  text-align:center;padding:60px 20px 40px;
+}
+.hero-logo{font-size:52px;display:block;margin-bottom:12px;animation:pop .6s cubic-bezier(.175,.885,.32,1.275);}
+@keyframes pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:300;color:var(--teal);letter-spacing:4px;margin-bottom:6px;}
+.hero p{font-size:13px;color:var(--text2);margin-bottom:8px;}
+.hero-sub{font-size:11px;color:var(--text3);letter-spacing:1px;}
+
+/* ── PLATFORM TABS ── */
+.tab-bar{display:flex;justify-content:center;gap:6px;padding:24px 20px 0;flex-wrap:wrap;}
+.tab-btn{
+  display:flex;align-items:center;gap:8px;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:50px;padding:10px 20px;cursor:pointer;
+  font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;
+  color:var(--text3);transition:all .25s;
+}
+.tab-btn:hover{border-color:var(--teal);color:var(--teal);}
+.tab-btn.active{background:var(--teal);border-color:var(--teal);color:var(--bg);box-shadow:0 4px 20px rgba(45,212,191,.3);}
+.tab-btn .tb-icon{font-size:18px;}
+
+/* ── CONTENT ── */
+.content{max-width:680px;margin:0 auto;padding:28px 20px 60px;}
+
+.platform-panel{display:none;}
+.platform-panel.active{display:block;}
+
+/* ── STEP CARD ── */
+.step-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:20px;margin-bottom:14px;
+  display:flex;gap:16px;align-items:flex-start;
+  transition:border-color .2s;
+  animation:slideIn .3s ease both;
+}
+.step-card:hover{border-color:var(--border2);}
+@keyframes slideIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.step-card:nth-child(1){animation-delay:.05s;}
+.step-card:nth-child(2){animation-delay:.1s;}
+.step-card:nth-child(3){animation-delay:.15s;}
+.step-card:nth-child(4){animation-delay:.2s;}
+.step-card:nth-child(5){animation-delay:.25s;}
+.step-card:nth-child(6){animation-delay:.3s;}
+.step-num{
+  width:38px;height:38px;border-radius:12px;
+  background:linear-gradient(135deg,var(--teal),var(--teal-d));
+  color:var(--bg);font-size:16px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.step-body h3{font-size:14px;font-weight:700;color:var(--text);margin-bottom:5px;}
+.step-body p{font-size:13px;color:var(--text2);line-height:1.6;}
+.step-body .tip{
+  background:rgba(45,212,191,.07);border:1px solid rgba(45,212,191,.2);
+  border-radius:8px;padding:8px 12px;margin-top:10px;
+  font-size:12px;color:var(--teal);display:flex;align-items:flex-start;gap:7px;
+}
+.step-body .warn{
+  background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.2);
+  border-radius:8px;padding:8px 12px;margin-top:10px;
+  font-size:12px;color:var(--yellow);display:flex;align-items:flex-start;gap:7px;
+}
+.step-body .img-mock{
+  background:var(--card2);border:1px solid var(--border);border-radius:10px;
+  padding:12px;margin-top:12px;font-size:24px;text-align:center;
+  color:var(--text3);font-size:12px;
+}
+.step-icon{font-size:22px;margin-right:4px;}
+
+/* ── ACTION BTN ── */
+.action-btn{
+  width:100%;background:linear-gradient(135deg,var(--teal),var(--teal-d));
+  border:none;border-radius:12px;color:var(--bg);
+  font-family:'DM Sans',sans-serif;font-weight:700;font-size:15px;
+  padding:15px;cursor:pointer;transition:opacity .2s;
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  margin-bottom:14px;text-decoration:none;
+}
+.action-btn:hover{opacity:.9;}
+.action-btn-ghost{
+  width:100%;background:none;border:1px solid var(--border2);
+  border-radius:12px;color:var(--text2);
+  font-family:'DM Sans',sans-serif;font-weight:600;font-size:14px;
+  padding:14px;cursor:pointer;transition:all .2s;
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  margin-bottom:14px;text-decoration:none;
+}
+.action-btn-ghost:hover{border-color:var(--teal);color:var(--teal);}
+
+/* ── PLATFORM HEADER ── */
+.platform-header{
+  display:flex;align-items:center;gap:14px;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:18px;margin-bottom:20px;
+}
+.platform-header .ph-icon{font-size:36px;}
+.platform-header h2{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--text);}
+.platform-header p{font-size:12px;color:var(--text3);margin-top:2px;}
+
+/* ── VIDEO MOCK ── */
+.phone-demo{
+  background:var(--card2);border:2px solid var(--border2);
+  border-radius:20px;padding:20px;text-align:center;
+  margin-bottom:20px;
+}
+.phone-screen{
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:14px;padding:20px;display:inline-block;
+  width:100%;max-width:260px;
+}
+.phone-bar{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:14px;
+}
+.phone-dots{display:flex;gap:4px;}
+.phone-dot{width:6px;height:6px;border-radius:50%;}
+.pd-r{background:var(--red);}
+.pd-y{background:var(--yellow);}
+.pd-g{background:var(--green);}
+
+/* ── SUCCESS BADGE ── */
+.success-box{
+  background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.25);
+  border-radius:14px;padding:18px;text-align:center;margin-bottom:16px;
+}
+.success-box .si{font-size:36px;display:block;margin-bottom:8px;}
+.success-box h3{font-size:16px;font-weight:700;color:var(--green);margin-bottom:4px;}
+.success-box p{font-size:12px;color:var(--text2);}
+
+/* ── DIVIDER ── */
+.divider{display:flex;align-items:center;gap:12px;margin:20px 0;color:var(--text3);font-size:11px;}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border);}
+
+/* ── LINK BOX ── */
+.link-box{
+  background:var(--card2);border:1px solid var(--border2);
+  border-radius:10px;padding:12px 14px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-bottom:8px;
+}
+.link-box .lk{font-size:13px;font-weight:600;color:var(--teal);word-break:break-all;}
+.link-box button{
+  background:var(--teal);border:none;border-radius:7px;
+  color:var(--bg);font-family:'DM Sans',sans-serif;
+  font-size:11px;font-weight:700;padding:6px 11px;cursor:pointer;
+  white-space:nowrap;transition:opacity .2s;flex-shrink:0;
+}
+.link-box button:hover{opacity:.85;}
+
+/* ── FAQ ── */
+.faq-item{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:16px;margin-bottom:10px;
+  cursor:pointer;transition:border-color .2s;
+}
+.faq-item:hover{border-color:var(--border2);}
+.faq-q{font-size:13px;font-weight:700;color:var(--text);display:flex;justify-content:space-between;align-items:center;gap:10px;}
+.faq-a{font-size:12px;color:var(--text2);margin-top:10px;line-height:1.7;display:none;}
+.faq-item.open .faq-a{display:block;}
+.faq-item.open .faq-arr{transform:rotate(180deg);}
+.faq-arr{transition:transform .2s;color:var(--text3);}
+
+/* ── FOOTER ── */
+.footer{text-align:center;padding:24px 20px;border-top:1px solid var(--border);color:var(--text3);font-size:11px;}
+.footer a{color:var(--teal);text-decoration:none;}
+
+/* ── DETECT BADGE ── */
+.detect-banner{
+  background:rgba(45,212,191,.08);border:1px solid rgba(45,212,191,.2);
+  border-radius:12px;padding:12px 16px;margin-bottom:20px;
+  display:flex;align-items:center;gap:10px;font-size:12px;color:var(--teal);
+}
+
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px;}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <span class="hero-logo">🕐</span>
+  <h1>HORA MARCADA</h1>
+  <p>Instale o app no seu dispositivo — é rápido, gratuito e não ocupa espaço!</p>
+  <span class="hero-sub">powered by studio 058</span>
+</div>
+
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="showPlatform('android', this)">
+    <span class="tb-icon">🤖</span> Android
+  </button>
+  <button class="tab-btn" onclick="showPlatform('ios', this)">
+    <span class="tb-icon">🍎</span> iPhone / iPad
+  </button>
+  <button class="tab-btn" onclick="showPlatform('desktop', this)">
+    <span class="tb-icon">💻</span> Computador
+  </button>
+  <button class="tab-btn" onclick="showPlatform('faq', this)">
+    <span class="tb-icon">❓</span> Dúvidas
+  </button>
+</div>
+
+<div class="content">
+
+  <!-- ══ ANDROID ══ -->
+  <div class="platform-panel active" id="panel-android">
+    <div class="detect-banner" id="androidDetect" style="display:none">
+      <span>🤖</span> <span>Detectamos que você está no <b>Android</b>! Siga os passos abaixo.</span>
+    </div>
+    <div class="platform-header">
+      <div class="ph-icon">🤖</div>
+      <div>
+        <h2>Android</h2>
+        <p>Chrome, Samsung Internet ou Edge • Android 8.0 ou superior</p>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h3>📋 Copie o link do app</h3>
+        <p>Use o link abaixo para abrir o Hora Marcada no seu celular Android:</p>
+        <div class="link-box" style="margin-top:10px">
+          <span class="lk" id="appLinkAndroid">aleebrown.github.io/horamarcada/</span>
+          <button onclick="copyLink()">Copiar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h3>🌐 Abra no Google Chrome</h3>
+        <p>Cole o link na barra de endereços do <b>Google Chrome</b>. O Chrome é o navegador recomendado para Android.</p>
+        <div class="tip">💡 Se você ainda não tem o Chrome, baixe gratuitamente na Play Store.</div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h3>⋮ Toque no menu de 3 pontinhos</h3>
+        <p>No canto superior direito da tela, toque no ícone de <b>três pontos</b> (⋮) para abrir o menu do Chrome.</p>
+        <div class="img-mock">
+          <div style="display:flex;align-items:center;justify-content:space-between;background:var(--bg3);border-radius:8px;padding:10px 14px;max-width:280px;margin:0 auto">
+            <span style="font-size:11px;color:var(--text3)">aleebrown.github.io/horamarcada</span>
+            <span style="font-size:18px">⋮</span>
+          </div>
+          <div style="margin-top:8px;font-size:11px;color:var(--text3)">↑ Toque aqui</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <h3>📲 Toque em "Adicionar à tela inicial"</h3>
+        <p>No menu que abrir, procure a opção <b>"Adicionar à tela inicial"</b> ou <b>"Instalar app"</b> e toque nela.</p>
+        <div class="tip">💡 Em alguns celulares Samsung, essa opção aparece como "Adicionar atalho à tela inicial".</div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">5</div>
+      <div class="step-body">
+        <h3>✅ Confirme a instalação</h3>
+        <p>Um pop-up vai aparecer mostrando o ícone do app. Toque em <b>"Adicionar"</b> ou <b>"Instalar"</b> para confirmar.</p>
+      </div>
+    </div>
+
+    <div class="success-box">
+      <span class="si">🎉</span>
+      <h3>Pronto! App instalado!</h3>
+      <p>O ícone do <b>Hora Marcada 🕐</b> vai aparecer na tela inicial do seu celular. Toque para abrir — funciona como um app normal!</p>
+    </div>
+
+    <a class="action-btn" href="index.html">🕐 Abrir Hora Marcada agora</a>
+  </div>
+
+  <!-- ══ iOS ══ -->
+  <div class="platform-panel" id="panel-ios">
+    <div class="detect-banner" id="iosDetect" style="display:none">
+      <span>🍎</span> <span>Detectamos que você está no <b>iPhone/iPad</b>! Siga os passos abaixo.</span>
+    </div>
+    <div class="platform-header">
+      <div class="ph-icon">🍎</div>
+      <div>
+        <h2>iPhone / iPad</h2>
+        <p>Safari obrigatório • iOS 14 ou superior</p>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h3>🌐 Abra no Safari — obrigatório!</h3>
+        <p>No iPhone, a instalação de PWA <b>só funciona pelo Safari</b>. Se você estiver no Chrome ou outro navegador, copie o link e abra no Safari.</p>
+        <div class="warn">⚠️ Chrome, Firefox e outros navegadores no iPhone <b>não permitem</b> adicionar à tela inicial. Use o Safari!</div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h3>📋 Cole o link no Safari</h3>
+        <p>Abra o Safari e cole este endereço na barra de navegação:</p>
+        <div class="link-box" style="margin-top:10px">
+          <span class="lk">aleebrown.github.io/horamarcada/</span>
+          <button onclick="copyLink()">Copiar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h3>⬆️ Toque no botão Compartilhar</h3>
+        <p>Na barra inferior do Safari, toque no ícone de <b>Compartilhar</b> — parece uma caixa com uma seta apontando para cima <b>⬆</b>.</p>
+        <div class="img-mock">
+          <div style="display:flex;align-items:center;justify-content:space-around;background:var(--bg3);border-radius:8px;padding:12px;max-width:280px;margin:0 auto">
+            <span style="font-size:22px">←</span>
+            <span style="font-size:22px">→</span>
+            <span style="font-size:22px">⬆️</span>
+            <span style="font-size:22px">☰</span>
+          </div>
+          <div style="margin-top:8px;font-size:11px;color:var(--text3)">↑ Toque neste ícone</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <h3>🏠 Toque em "Adicionar à Tela de Início"</h3>
+        <p>Role a lista de opções que aparecer e encontre <b>"Adicionar à Tela de Início"</b> (ícone de um quadrado com um +). Toque nessa opção.</p>
+        <div class="tip">💡 Role um pouco para baixo na lista — a opção fica na segunda linha de ações.</div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">5</div>
+      <div class="step-body">
+        <h3>✅ Toque em "Adicionar" no canto superior direito</h3>
+        <p>Vai aparecer uma tela de confirmação com o nome <b>"Hora Marcada"</b> e o ícone do relógio. Toque em <b>"Adicionar"</b> no canto superior direito.</p>
+      </div>
+    </div>
+
+    <div class="success-box">
+      <span class="si">🎉</span>
+      <h3>Instalado com sucesso!</h3>
+      <p>O ícone do <b>Hora Marcada 🕐</b> aparece na tela inicial do iPhone/iPad. Abre sem barra do Safari, como um app normal!</p>
+    </div>
+
+    <a class="action-btn" href="index.html">🕐 Abrir Hora Marcada agora</a>
+  </div>
+
+  <!-- ══ DESKTOP ══ -->
+  <div class="platform-panel" id="panel-desktop">
+    <div class="platform-header">
+      <div class="ph-icon">💻</div>
+      <div>
+        <h2>Computador</h2>
+        <p>Chrome, Edge ou Brave • Windows, Mac, Linux</p>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h3>🌐 Abra no Google Chrome ou Edge</h3>
+        <p>Acesse o link abaixo no seu navegador Chrome ou Edge. Esses são os navegadores que suportam instalação de apps web.</p>
+        <div class="link-box" style="margin-top:10px">
+          <span class="lk">aleebrown.github.io/horamarcada/</span>
+          <button onclick="copyLink()">Copiar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h3>⊕ Procure o ícone de instalação</h3>
+        <p>Na barra de endereços do Chrome, procure um ícone de <b>monitor com seta ⊕</b> ou um ícone de <b>instalação</b> no canto direito.</p>
+        <div class="img-mock">
+          <div style="display:flex;align-items:center;gap:8px;background:var(--bg3);border-radius:8px;padding:10px 14px;max-width:380px;margin:0 auto">
+            <span style="font-size:11px;color:var(--text3);flex:1">aleebrown.github.io/horamarcada/</span>
+            <span style="font-size:16px">⊕</span>
+            <span style="font-size:16px">★</span>
+          </div>
+          <div style="margin-top:8px;font-size:11px;color:var(--text3)">↑ Ícone de instalação aparece aqui</div>
+        </div>
+        <div class="tip">💡 Se o ícone não aparecer, use o menu ⋮ → "Instalar Hora Marcada..."</div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h3>📥 Clique em "Instalar"</h3>
+        <p>Uma janela vai aparecer perguntando se deseja instalar o <b>Hora Marcada</b>. Clique em <b>"Instalar"</b>.</p>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <h3>🖥️ App abre em janela própria</h3>
+        <p>O Hora Marcada vai abrir em uma <b>janela separada</b>, sem as barras do navegador — como um app instalado. Um atalho também aparece na Área de Trabalho!</p>
+      </div>
+    </div>
+
+    <div class="divider">ou acesse diretamente pelo navegador</div>
+
+    <div class="step-card">
+      <div class="step-body" style="width:100%">
+        <h3>🔖 Adicione aos Favoritos</h3>
+        <p>Sem querer instalar? Simplesmente pressione <b>Ctrl+D</b> (Windows) ou <b>Cmd+D</b> (Mac) para salvar o link nos favoritos do navegador.</p>
+      </div>
+    </div>
+
+    <div class="success-box">
+      <span class="si">💻</span>
+      <h3>Acesso rápido configurado!</h3>
+      <p>Use o atalho na área de trabalho para abrir o Hora Marcada como qualquer outro programa.</p>
+    </div>
+
+    <a class="action-btn" href="index.html">🕐 Abrir Hora Marcada agora</a>
+  </div>
+
+  <!-- ══ FAQ ══ -->
+  <div class="platform-panel" id="panel-faq">
+    <div class="platform-header">
+      <div class="ph-icon">❓</div>
+      <div>
+        <h2>Dúvidas Frequentes</h2>
+        <p>Respostas rápidas sobre o Hora Marcada</p>
+      </div>
+    </div>
+
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">O app funciona sem internet? <span class="faq-arr">▾</span></div>
+      <div class="faq-a">Sim! Após a primeira vez que abrir com internet, o app fica salvo no seu dispositivo e <b>funciona offline</b>. Os dados são salvos localmente. Quando você voltar a ter internet, tudo sincroniza automaticamente com a nuvem.</div>
+    </div>
+
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">Precisa de cadastro ou login? <span class="faq-arr">▾</span></div>
+      <div class="faq-a">Só para a <b>área de gestão</b> (agenda, estoque, financeiro). A <b>página de agendamento dos clientes</b> é aberta, sem necessidade de cadastro prévio — a cliente só informa o nome na hora de agendar.</div>
+    </div>
+
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">Precisa pagar para usar? <span class="faq-arr">▾</span></div>
+      <div class="faq-a">Não! O app é <b>totalmente gratuito</b>. Ele roda no GitHub Pages (gratuito) e usa o Firebase do Google que tem plano gratuito generoso (até 50.000 leituras/dia).</div>
+    </div>
+
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">Posso usar em vários celulares ao mesmo tempo? <span class="faq-arr">▾</span></div>
+      <div class="faq-a">Sim! Com o banco de dados Firebase configurado, todos os dispositivos veem os <b>mesmos dados em tempo real</b>. A Daniela agenda no celular, a Nata vê instantaneamente no celular dela.</div>
+    </div>
+
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">Os dados ficam seguros? <span class="faq-arr">▾</span></div>
+      <div class="faq-a">Sim. Os dados ficam no <b>Firebase da Google</b>, com criptografia e backup automático. Somente quem tem a senha de admin ou de funcionário acessa o sistema de gestão.</div>
+    </div>
+
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">Posso mudar o nome e personalizar? <span class="faq-arr">▾</span></div>
+      <div class="faq-a">Sim! Em <b>Config → Dados do Salão</b> você altera o nome do salão, nome da proprietária, horários e muito mais. Tudo editável em tempo real.</div>
+    </div>
+
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">Como o cliente agenda? <span class="faq-arr">▾</span></div>
+      <div class="faq-a">Você compartilha o link da página de agendamento (<b>booking.html</b>) com suas clientes — pelo WhatsApp, Instagram ou qualquer rede social. A cliente entra, escolhe serviço, profissional, data e horário e confirma. O agendamento aparece na sua agenda instantaneamente como "Pendente".</div>
+    </div>
+
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">Não aparece o ícone de instalação no Chrome. O que faço? <span class="faq-arr">▾</span></div>
+      <div class="faq-a">Tente: 1) Atualize a página; 2) Clique no menu ⋮ e procure "Instalar app"; 3) Certifique-se de que o Chrome está atualizado; 4) Limpe o cache do Chrome e tente novamente. Se persistir, entre em contato com o suporte.</div>
+    </div>
+
+    <div style="margin-top:20px;text-align:center">
+      <p style="font-size:13px;color:var(--text2);margin-bottom:14px">Ainda com dúvidas? Fale com o suporte:</p>
+      <a class="action-btn" href="mailto:suporte@horamarcada.com.br" style="text-decoration:none">📧 Enviar email de suporte</a>
+      <a class="action-btn-ghost" href="https://wa.me/5511000000000" target="_blank" style="text-decoration:none">💬 WhatsApp Suporte</a>
+    </div>
+  </div>
+
+</div><!-- /content -->
+
+<div class="footer">
+  <p>🕐 <strong>Hora Marcada</strong> — Sistema de Agendamento para Salões</p>
+  <p style="margin-top:4px">Powered by <a href="#">Studio 058</a> · <a href="index.html">Área de Gestão</a> · <a href="booking.html">Agendar Horário</a></p>
+</div>
+
+<script>
+// ── DETECT DEVICE ──
+function detectDevice(){
+  const ua=navigator.userAgent;
+  const isAndroid=/Android/.test(ua);
+  const isIOS=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const isMobile=isAndroid||isIOS;
+
+  if(isAndroid){
+    document.getElementById('androidDetect').style.display='flex';
+    showPlatform('android', document.querySelector('.tab-btn'));
+  } else if(isIOS){
+    document.getElementById('iosDetect').style.display='flex';
+    const iosBtns=document.querySelectorAll('.tab-btn');
+    showPlatform('ios', iosBtns[1]);
+  }
+}
+
+// ── TABS ──
+function showPlatform(id, btn){
+  document.querySelectorAll('.platform-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  if(btn) btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ── FAQ ──
+function toggleFaq(el){
+  el.classList.toggle('open');
+}
+
+// ── COPY LINK ──
+function copyLink(){
+  const url=window.location.origin+window.location.pathname.replace('install.html','')+'index.html';
+  navigator.clipboard?.writeText(url).then(()=>{
+    showToast('✅ Link copiado!');
+  }).catch(()=>{
+    showToast('📋 Copie: '+url);
+  });
+}
+
+// ── MINI TOAST ──
+function showToast(msg){
+  const t=document.createElement('div');
+  t.textContent=msg;
+  Object.assign(t.style,{
+    position:'fixed',bottom:'24px',left:'50%',transform:'translateX(-50%)',
+    background:'#1e2d42',border:'1px solid #2dd4bf',borderRadius:'8px',
+    color:'#e2f0ff',padding:'10px 18px',fontSize:'13px',fontWeight:'600',
+    zIndex:'9999',whiteSpace:'nowrap',fontFamily:'DM Sans,sans-serif',
+    boxShadow:'0 6px 20px rgba(0,0,0,.5)',animation:'none',opacity:'1',
+    transition:'opacity .3s'
+  });
+  document.body.appendChild(t);
+  setTimeout(()=>{t.style.opacity='0';setTimeout(()=>t.remove(),300);},2500);
+}
+
+detectDevice();
+</script>
+</body>
+</html>
